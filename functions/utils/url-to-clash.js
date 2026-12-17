@@ -295,6 +295,12 @@ function parseVlessUrl(url) {
             proxy.flow = params.get('flow');
         }
 
+        // VLESS encryption (Xray v26.7+)
+       const vlessEnc = params.get('encryption');
+       if (vlessEnc && vlessEnc !== 'none') {
+           proxy.encryption = vlessEnc;
+}
+
         // ALPN
         if (params.get('alpn')) {
             proxy.alpn = params.get('alpn').split(',');
